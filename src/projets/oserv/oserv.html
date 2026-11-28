@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Oserv Esport — Projet Valorant</title>
+  <meta name="description" content="Présentation du projet Valorant de l'association Oserv Esport. Objectifs, équipe, palmarès et calendrier." />
+
+  <!-- Tailwind Play CDN + minimal config (dev/proto) -->
+  <script>
+    tailwind = window.tailwind || {};
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg: '#000000',
+            card: '#0b0b0b',
+            accent: '#ef4444', /* rouge principal */
+            muted: '#9aa4b2'
+          },
+          maxWidth: {
+            'page': '1000px'
+          }
+        }
+      }
+    }
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-gradient-to-b from-black to-[#0b0b0b] text-[#f3f4f6] antialiased">
+   <!-- Navbar (sobriété : fond sombre semi-translucide, texte doux) -->
+   <header class="fixed w-full bg-[rgba(6,10,20,0.75)] backdrop-blur-sm border-b border-white/5 z-50 left-0 top-0">
+     <nav class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+       <div class="flex items-center gap-3">
+         <div class="w-10 h-10 rounded-md bg-gradient-to-br from-[#ef4444] to-[#dc2626] p-[2px]">
+           <img src="oserv.jpg" alt="Logo Oserv" class="w-full h-full object-cover rounded-sm" />
+         </div>
+         <span class="text-sm font-semibold text-[#e6eef6]">Oserv Esport</span>
+       </div>
+ 
+      <ul class="hidden md:flex items-center gap-6 text-sm">
+        <li><a href="../../../index.html" class="text-[#c9d6df] hover:text-[#ef4444] transition">Accueil</a></li>
+        <li><a href="../../parcours.html" class="text-[#c9d6df] hover:text-[#ef4444] transition">Parcours</a></li>
+        <li><a href="../../projets.html" class="text-[#c9d6df] hover:text-[#ef4444] transition">Projets</a></li>
+        <li><a href="../../competences.html" class="text-[#c9d6df] hover:text-[#ef4444] transition">Compétences</a></li>
+      </ul>
+ 
+       <button id="menu-btn" class="md:hidden text-xl text-[#c9d6df]" aria-expanded="false">☰</button>
+     </nav>
+    <div id="mobile-menu" class="hidden md:hidden bg-[rgba(6,10,20,0.9)] border-t border-white/5 px-4 py-2">
+      <a href="../../../index.html" class="block py-2 text-[#c9d6df] hover:text-[#ef4444]">Accueil</a>
+      <a href="../../parcours.html" class="block py-2 text-[#c9d6df] hover:text-[#ef4444]">Parcours</a>
+      <a href="../../projets.html" class="block py-2 text-[#c9d6df] hover:text-[#ef4444]">Projets</a>
+      <a href="../../competences.html" class="block py-2 text-[#c9d6df] hover:text-[#ef4444]">Compétences</a>
+    </div>
+   </header>
+  
+  <div class="max-w-page mx-auto px-4 py-8 pt-16">
+ 
+     <main class="grid gap-6">
+ 
+       <!-- Two-column top (main + aside) -->
+       <div class="grid gap-4 md:[grid-template-columns:1fr_320px]">
+         <section class="rounded-xl p-5 bg-[#0b1220] shadow-[0_6px_18px_rgba(2,6,23,0.6)]">
+           <h2 class="text-base font-semibold mb-2">À propos de l'association</h2>
+           <p class="text-sm text-[#9aa4b2] mb-3">Oserv Esport est une association dédiée à la scène compétitive et amateur, soutenant la formation, la compétition et l'épanouissement des joueurs.</p>
+           <ul class="list-disc pl-5 space-y-1 text-sm text-[#e6eef6]">
+             <li>Accompagnement des joueurs (coaching, préparation mentale, review VOD)</li>
+             <li>Organisation d'événements locaux et participation à des LANs</li>
+           </ul>
+         </section>
+ 
+         <aside class="rounded-xl p-5 bg-[#0b1220] shadow-[0_6px_18px_rgba(2,6,23,0.6)]">
+          <h2 class="text-base font-semibold mb-2">Contact</h2>
+          <p class="text-sm text-[#9aa4b2]"><strong>Role :</strong> Head OF Valorant — responsable projet, recrutement et planning</p>
+          <p class="text-sm text-[#9aa4b2] mt-2"><strong>Contact :</strong> Twitter : @mxrphyyx</p>
+        </aside>
+       </div>
+ 
+      <!-- Project presentation -->
+      <section class="rounded-xl p-5 bg-[#0b1220] shadow-[0_6px_18px_rgba(2,6,23,0.6)]">
+        <h2 class="text-base font-semibold mb-2">Présentation du projet Valorant</h2>
+        <p class="text-sm text-[#9aa4b2] mb-3">Objectif : structurer une équipe compétitive Valorant capable de performer dans le circuit régional (VRC) et se qualifier au circuit national (VCL).</p>
+        <ul class="list-disc pl-5 space-y-1 text-sm">
+        <a>Après plus d'un mois de Phase de tests, plus de 70 profils testés & vus en entretiens, nous avons enfin réussi à vérouiller 5 joueurs.</a><br>
+        <a>Travaillant mains dans la mains avec les 2 incapables qui me servent de staff, nous avons donc acquis la confiance des joueurs qui me connaissaient déjà pour la plus part.</a><br>
+        <a>Nous avons maintenant la détermination pour avancer, le chemin est tout tracé.</a>
+        <a><strong>#OSVWIN</strong></a>
+        </ul>
+      </section>
+ 
+      <!-- Goals -->
+      <section class="rounded-xl p-5 bg-[#0b1220] shadow-[0_6px_18px_rgba(2,6,23,0.6)]">
+        <h2 class="text-base font-semibold mb-2">Objectifs</h2>
+        <ul class="list-disc pl-5 space-y-1 text-sm">
+          <li>Court terme : Performance à la Gamers Assembly.</li>
+          <li>Moyen terme : Atteindre les Playoff des Premiers et des OTF.</li>
+          <li>Long terme : Qualification en VCL d'ici 2027.</li>
+        </ul>
+      </section>
+ 
+      <!-- Past participations -->
+      <section class="rounded-xl p-5 bg-[#0b1220] shadow-[0_6px_18px_rgba(2,6,23,0.6)]">
+        <h2 class="text-base font-semibold mb-2">Participations — Passés & En cours</h2>
+        <p class="text-sm text-[#9aa4b2] mb-3">Récapitulatif des participations récentes (exemples/format).</p>
+ 
+        <div class="space-y-3">
+          <article class="flex items-center justify-between bg-white/5 p-3 rounded-md">
+            <div class="flex items-center gap-3">
+              <img src="evc.png" alt="EVC" class="w-20 h-12 rounded-md object-cover" />
+              <div>
+                <strong class="block">EVC — Mars 2026</strong>
+                <div class="text-sm text-[#9aa4b2]">Format : 105 équipes</div>
+              </div>
+            </div>
+            <div class="text-sm rounded-full px-3 py-1 bg-white/5 text-[#ef4444]">Top 16</div>
+          </article>
+ 
+          <article class="flex items-center justify-between bg-white/5 p-3 rounded-md">
+            <div class="flex items-center gap-3">
+              <img src="OTS.png" alt="One Tap Series" class="w-20 h-12 rounded-md object-cover" />
+              <div>
+                <strong class="block">One Tap Series — Mars 2026</strong>
+                <div class="text-sm text-[#9aa4b2]">Tournoi organisé par Oserv Esport</div>
+              </div>
+            </div>
+            <div class="text-sm rounded-full px-3 py-1 bg-white/5 text-[#ef4444]">Top 4</div>
+          </article>
+ 
+          <article class="flex items-center justify-between bg-white/5 p-3 rounded-md">
+            <div class="flex items-center gap-3">
+              <img src="premier.png" alt="Premier" class="w-20 h-12 rounded-md object-cover" />
+              <div>
+                <strong class="block">Valorant Premier - Saison complète</strong>
+                <div class="text-sm text-[#9aa4b2]">Objectif Playoff</div>
+              </div>
+            </div>
+            <div class="text-sm rounded-full px-3 py-1 bg-white/5 text-[#ef4444]">Objectif : Top 4</div>
+          </article>
+        </div>
+      </section>
+ 
+      <!-- Upcoming tournaments -->
+      <section class="rounded-xl p-5 bg-[#0b1220] shadow-[0_6px_18px_rgba(2,6,23,0.6)]">
+        <h2 class="text-base font-semibold mb-2">Tournois à venir</h2>
+        <p class="text-sm text-[#9aa4b2] mb-3">Planning et priorités pour les prochaines compétitions.</p>
+ 
+        <div class="space-y-3">
+          <article class="flex items-center justify-between bg-white/5 p-3 rounded-md">
+            <div class="flex items-center gap-3">
+              <img src="otf.png" alt="OTF Valorant Spike Tour" class="w-20 h-12 rounded-md object-cover" />
+              <div>
+                <strong class="block">OTF Valorant Spike Tour</strong>
+                <div class="text-sm text-[#9aa4b2]">Qualification aux Up & Down</div>
+              </div>
+            </div>
+            <div class="text-sm rounded-full px-3 py-1 bg-white/5 text-[#ef4444]">Attente des dates</div>
+          </article>
+ 
+          <article class="flex items-center justify-between bg-white/5 p-3 rounded-md">
+            <div class="flex items-center gap-3">
+              <img src="lyonesport.jpg" alt="Lyon Esport" class="w-20 h-12 rounded-md object-cover" />
+              <div>
+                <strong class="block">Lyon Esport</strong>
+                <div class="text-sm text-[#9aa4b2]">Préparation LAN - Objectif top 10</div>
+              </div>
+            </div>
+            <div class="text-sm rounded-full px-3 py-1 bg-white/5 text-[#ef4444]">En préparation</div>
+          </article>
+ 
+          <article class="flex items-center justify-between bg-white/5 p-3 rounded-md">
+            <div class="flex items-center gap-3">
+              <img src="GA.png" alt="Gamers Assembly" class="w-20 h-12 rounded-md object-cover" />
+              <div>
+                <strong class="block">Gamers Assembly - Avril 2026</strong>
+                <div class="text-sm text-[#9aa4b2]">Plus grosse LAN Française</div>
+              </div>
+            </div>
+            <div class="text-sm rounded-full px-3 py-1 bg-white/5 text-[#ef4444]">Objectif : Top 8</div>
+          </article>
+        </div>
+      </section>
+ 
+      <!-- Team -->
+      <section class="rounded-xl p-5 bg-[#0b1220] shadow-[0_6px_18px_rgba(2,6,23,0.6)]">
+        <h2 class="text-base font-semibold mb-2">Équipe & rôles</h2>
+        <p class="text-sm text-[#9aa4b2] mb-3">Acteurs principaux du projet</p>
+ 
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Card: Murphy -->
+          <div class="bg-[#0b0b0b] border border-white/5 rounded-lg p-4 shadow-lg flex flex-col items-center text-center">
+            <img src="moi.png" alt="Murphy" class="w-20 h-20 rounded-full object-cover border-2 border-white/5 mb-3" />
+            <h3 class="text-sm font-semibold">Murphy</h3>
+            <div class="text-xs text-[#9aa4b2] mb-2">Head Of Valorant</div>
+            <p class="text-xs text-[#cbd5e1]">Encadrement du projet, suivi des joueurs et coordination du staff.</p>
+          </div>
+ 
+          <!-- Card: RaaveN -->
+          <div class="bg-[#0b0b0b] border border-white/5 rounded-lg p-4 shadow-lg flex flex-col items-center text-center">
+            <img src="raaven.png" alt="RaaveN" class="w-20 h-20 rounded-full object-cover border-2 border-white/5 mb-3" />
+            <h3 class="text-sm font-semibold">RaaveN</h3>
+            <div class="text-xs text-[#9aa4b2] mb-2">Head Coach</div>
+            <p class="text-xs text-[#cbd5e1]">Stratégie, analyses et préparation compétitive du roster.</p>
+          </div>
+ 
+          <!-- Card: ArChA -->
+          <div class="bg-[#0b0b0b] border border-white/5 rounded-lg p-4 shadow-lg flex flex-col items-center text-center">
+            <img src="archa.png" alt="ArChA" class="w-20 h-20 rounded-full object-cover border-2 border-white/5 mb-3" />
+            <h3 class="text-sm font-semibold">ArChA (Baptiste)</h3>
+            <div class="text-xs text-[#9aa4b2] mb-2">Manager</div>
+            <p class="text-xs text-[#cbd5e1]">Gestion planning, relations humaines et logistique d'équipe.</p>
+          </div>
+ 
+          <!-- Card: Pax -->
+          <div class="bg-[#0b0b0b] border border-white/5 rounded-lg p-4 shadow-lg flex flex-col items-center text-center">
+            <img src="Pax.png" alt="Pax" class="w-20 h-20 rounded-full object-cover border-2 border-white/5 mb-3" />
+            <h3 class="text-sm font-semibold">Pax</h3>
+            <div class="text-xs text-[#9aa4b2] mb-2">IGL & Smoker</div>
+            <p class="text-xs text-[#cbd5e1]">Le gros cerveau.</p>
+          </div>
+ 
+          <!-- Card: Nev -->
+          <div class="bg-[#0b0b0b] border border-white/5 rounded-lg p-4 shadow-lg flex flex-col items-center text-center">
+            <img src="nev.png" alt="Nev" class="w-20 h-20 rounded-full object-cover border-2 border-white/5 mb-3" />
+            <h3 class="text-sm font-semibold">nev</h3>
+            <div class="text-xs text-[#9aa4b2] mb-2">2nd Entry</div>
+            <p class="text-xs text-[#cbd5e1]">Star Player (Mon chouchou)</p>
+          </div>
+
+          <!-- Card: Flex -->
+          <div class="bg-[#0b0b0b] border border-white/5 rounded-lg p-4 shadow-lg flex flex-col items-center text-center">
+            <img src="flex.png" alt="Flex" class="w-20 h-20 rounded-full object-cover border-2 border-white/5 mb-3" />
+            <h3 class="text-sm font-semibold">Flex</h3>
+            <div class="text-xs text-[#9aa4b2] mb-2">Reveal</div>
+            <p class="text-xs text-[#cbd5e1]">2nd IGL & Support</p>
+          </div>
+
+          <!-- Card: Leyu -->
+          <div class="bg-[#0b0b0b] border border-white/5 rounded-lg p-4 shadow-lg flex flex-col items-center text-center">
+            <img src="leyu.png" alt="Leyu" class="w-20 h-20 rounded-full object-cover border-2 border-white/5 mb-3" />
+            <h3 class="text-sm font-semibold">Leyu</h3>
+            <div class="text-xs text-[#9aa4b2] mb-2">Sentinel</div>
+            <p class="text-xs text-[#cbd5e1]">Redirection & Barrière des sites</p>
+          </div>
+ 
+          <!-- Card: Fenzea -->
+          <div class="bg-[#0b0b0b] border border-white/5 rounded-lg p-4 shadow-lg flex flex-col items-center text-center">
+            <img src="fenzea.png" alt="Fenzea" class="w-20 h-20 rounded-full object-cover border-2 border-white/5 mb-3" />
+            <h3 class="text-sm font-semibold">Fenzea</h3>
+            <div class="text-xs text-[#9aa4b2] mb-2">Duelist</div>
+            <p class="text-xs text-[#cbd5e1]">Entry (Atteint d'Hyperactivité)</p>
+          </div>
+          
+          <!-- Card: Piou -->
+          <div class="bg-[#0b0b0b] border border-white/5 rounded-lg p-4 shadow-lg flex flex-col items-center text-center">
+            <img src="piou.png" alt="Piou" class="w-20 h-20 rounded-full object-cover border-2 border-white/5 mb-3" />
+            <h3 class="text-sm font-semibold">Piou</h3>
+            <div class="text-xs text-[#9aa4b2] mb-2">Remplaçant</div>
+            <p class="text-xs text-[#cbd5e1]">Véritable couteau Suisse</p>
+          </div>
+
+        </div>
+      </section>
+ 
+      <!-- Gallery -->
+      <section class="rounded-xl p-5 bg-[#0b1220] shadow-[0_6px_18px_rgba(2,6,23,0.6)]">
+        <h2 class="text-base font-semibold mb-2">Galerie</h2>
+        <p class="text-sm text-[#9aa4b2] mb-3">Quelques photos réprésentatives de notre travail en attendant les premières photos IRL.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <img src="welcome.png" data-caption="Bienvenue — réunion d'équipe" alt="Galerie image 1" class="zoomable w-full h-36 sm:h-28 object-cover rounded-md cursor-pointer transition-transform hover:scale-105" />
+          <img src="planning.png" data-caption="Planning & roadmap" alt="Galerie image 2" class="zoomable w-full h-36 sm:h-28 object-cover rounded-md cursor-pointer transition-transform hover:scale-105" />
+          <img src="reu.png" data-caption="Compte-rendu réunion" alt="Galerie image 3" class="zoomable w-full h-36 sm:h-28 object-cover rounded-md cursor-pointer transition-transform hover:scale-105" />
+        </div>
+      </section>
+    
+    <!-- Lightbox / modal -->
+    <div id="lightbox" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
+      <div class="relative max-w-4xl w-full">
+        <button id="lb-close" aria-label="Fermer" class="absolute top-2 right-2 text-white bg-black/40 hover:bg-black/60 rounded-full p-2">✕</button>
+        <img id="lb-image" src="" alt="" class="w-full h-auto rounded-md shadow-lg" />
+        <div id="lb-caption" class="mt-2 text-sm text-[#cbd5e1] text-center"></div>
+      </div>
+    </div>
+ 
+       </main>
+     </div>
+ 
+     <script>
+    // mobile menu toggle
+    const btn = document.getElementById('menu-btn');
+    const mobile = document.getElementById('mobile-menu');
+    btn?.addEventListener('click', () => {
+      const opened = !mobile.classList.toggle('hidden');
+      btn.setAttribute('aria-expanded', String(opened));
+    });
+ 
+    // Lightbox (click to enlarge)
+    const zoomables = document.querySelectorAll('.zoomable');
+    const lightbox = document.getElementById('lightbox');
+    const lbImage = document.getElementById('lb-image');
+    const lbCaption = document.getElementById('lb-caption');
+    const lbClose = document.getElementById('lb-close');
+ 
+    function openLightbox(src, caption, alt) {
+      lbImage.src = src;
+      lbImage.alt = alt || '';
+      lbCaption.textContent = caption || '';
+      lightbox.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox() {
+      lightbox.classList.add('hidden');
+      lbImage.src = '';
+      document.body.style.overflow = '';
+    }
+ 
+    zoomables.forEach(img => {
+      img.addEventListener('click', () => openLightbox(img.src, img.dataset.caption, img.alt));
+    });
+    lbClose?.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+/* ==================== STYLE (CSS) ====================
+   VARIABLES DE COULEURS : modifie-les ici pour changer tout le thème
+   (--gold = or, --blue = bleu hextech, --tx = texte, --ln = bordures) */
+:root{--bg:#010a13;--gold:#c8aa6e;--g2:#f0e6d2;--g3:#785a28;--blue:#0ac8b9;--tx:#a09b8c;--ln:#463714;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+/* Base : la page occupe tout l’écran (header + 3 colonnes) */
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;height:100%;display:flex;flex-direction:column;background:var(--bg);color:var(--tx);font:400 15px/1.5 Barlow,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#071221;z-index:10}
+/* Titres en police Cinzel, couleur or clair */
+h1,h2,h3,h4{font-family:Cinzel,Georgia,serif;color:var(--g2);margin:0;letter-spacing:.05em}
+a{color:inherit}
+/* ----- BARRE DU HAUT : logo, bouton Portfolio, liens, pastilles, profil ----- */
+header{flex:none;height:62px;display:flex;align-items:center;gap:22px;padding:0 18px;background:linear-gradient(#071221,#010a13);border-bottom:1px solid var(--ln);box-shadow:0 1px 0 #c8aa6e44}
+.lg{width:40px;height:40px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;color:var(--gold);font:700 15px Cinzel,serif;box-shadow:0 0 10px #c8aa6e55;flex:none}
+.pb{font:700 14px Cinzel,serif;letter-spacing:.18em;color:var(--g2);padding:9px 34px;border:1px solid var(--blue);background:linear-gradient(#0a2f3c,#04141c);text-decoration:none;text-transform:uppercase}
+header nav{display:flex;gap:22px}
+header nav a{font:700 13px Cinzel,serif;letter-spacing:.14em;color:var(--g2);text-decoration:none;opacity:.75}
+header nav a:hover{opacity:1;color:#fff}
+.sp{flex:1}
+.chip{padding:4px 14px;border:1px solid var(--ln);border-radius:14px;background:#0a1428;color:var(--g2);font-weight:600;font-size:13px;white-space:nowrap}
+.chip i{color:var(--gold);font-style:normal;margin-right:6px}
+.me{display:flex;align-items:center;gap:10px}
+.me b{display:block;color:var(--g2);font-size:14px;line-height:1.1}
+.me small{color:#0cc27a;font-size:12px}
+/* Avatar rond : affiche les initiales, et ta photo (moi.png) par-dessus si elle existe */
+.av{position:relative;display:grid;place-items:center;border-radius:50%;overflow:hidden;background:#0a1428;border:2px solid var(--gold);color:var(--gold);font:700 14px Cinzel,serif;flex:none}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.me .av{width:44px;height:44px}
+/* ----- MISE EN PAGE : 3 colonnes = profil (.L) | contenu (.C) | social (.R) ----- */
+.app{flex:1;min-height:0;display:grid;grid-template-columns:250px 1fr 270px}
+.L,.C,.R{overflow:auto;min-height:0}
+/* Colonne gauche : fond derrière la carte profil */
+.L{padding:22px 14px;display:flex;justify-content:center;align-items:flex-start;background:linear-gradient(#050e1a,#020a14);border-right:1px solid var(--ln)}
+/* Carte profil en forme d’écu (clip-path découpe la pointe du bas) */
+.sh{width:100%;max-width:214px;padding:22px 14px 84px;text-align:center;background:linear-gradient(#0c2335,#06121d);border:1px solid #1e5d6e;clip-path:polygon(0 0,100% 0,100% 88%,50% 100%,0 88%)}
+.lv{display:inline-block;padding:1px 14px;border:1px solid var(--ln);border-radius:12px;background:var(--bg);color:var(--g2);font-size:13px;margin-bottom:14px}
+.sh .av{width:116px;height:116px;margin:0 auto 12px;font-size:34px;border:3px solid var(--blue);box-shadow:0 0 22px #0ac8b955}
+.sh h2{font-size:17px}
+.sh p{margin:4px 0 16px;font-size:13px;color:var(--g2)}
+/* Les 3 emblèmes ronds sous la phrase d’accroche */
+.ems{display:flex;justify-content:center;gap:10px}
+.ems span{width:40px;height:40px;border-radius:50%;border:2px solid var(--g3);background:#0a1a2c;display:grid;place-items:center;color:var(--gold);font-size:13px;font-weight:700}
+/* Colonne centrale : fond = fond.jpg (si présent) + dégradé violet/bleu de secours */
+.C{display:flex;flex-direction:column;background:linear-gradient(transparent 35%,var(--bg) 96%),url(fond.jpg) center/cover,radial-gradient(ellipse at 55% 20%,#43237a 0,#10244a 38%,var(--bg) 75%)}
+/* Onglets (Généralités, Parcours…), fixés en haut pendant le défilement */
+.tabs{flex:none;position:sticky;top:0;z-index:2;display:flex;gap:26px;padding:16px 28px 0;overflow-x:auto;background:#010a13b0;backdrop-filter:blur(6px)}
+.tabs a{font:700 12px Cinzel,serif;letter-spacing:.12em;color:#8d8b80;text-decoration:none;padding-bottom:8px;white-space:nowrap;border-bottom:2px solid transparent;text-transform:uppercase}
+.tabs a:hover{color:var(--g2)}
+.tabs a.on{color:var(--g2);border-color:var(--gold)}
+/* Chaque « page » est cachée, sauf celle qui a la classe .on (gérée par le JavaScript) */
+.view{display:none}
+.view.on{display:flex;flex-direction:column;flex:1 0 auto;animation:in .4s ease}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* Page d’accueil : intro en haut, les 5 colonnes de stats en bas */
+.home{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:40px;padding:34px 28px 30px}
+.tag{font:700 12px Cinzel,serif;letter-spacing:.3em;color:var(--blue);text-transform:uppercase}
+.home h1{font-size:clamp(28px,4vw,46px);line-height:1.1;margin:8px 0 12px;text-shadow:0 2px 14px #000}
+.home p{max-width:520px;margin:0 0 20px;color:var(--g2);text-shadow:0 1px 8px #000}
+/* Bouton bleu hextech */
+.btn{display:inline-block;font:700 13px Cinzel,serif;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:var(--g2);padding:12px 28px;border:1px solid var(--blue);background:linear-gradient(#0a3b3f,#06262a);transition:.2s}
+.btn:hover{box-shadow:0 0 22px #0ac8b977;color:#fff}
+/* Les 5 colonnes (Rang, Honneur, Maîtrise, Trophée, Bannière) et leurs cercles .ring */
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;text-align:center}
+.st small{display:block;font:700 11px Cinzel,serif;letter-spacing:.12em;color:var(--g2);text-transform:uppercase}
+.st em{display:block;font:600 10px Cinzel,serif;color:var(--tx);font-style:normal;letter-spacing:.08em;text-transform:uppercase;min-height:15px}
+.st big{display:block;font:700 24px Cinzel,serif;color:var(--g2)}
+.ring{width:84px;height:84px;margin:10px auto 0;border-radius:50%;border:3px solid var(--gold);display:grid;place-items:center;background:radial-gradient(#1b2a4a,#0a1428);font:700 24px Cinzel,serif;color:var(--gold);box-shadow:0 0 18px #c8aa6e33}
+/* Pages Parcours / Projets / Compétences : panneau sombre posé sur le fond */
+.pn{padding:26px 28px 40px;background:#010a13d9;flex:1}
+h2.t{font-size:26px;margin-bottom:20px}
+h3.sec{font-size:14px;color:var(--gold);letter-spacing:.28em;text-transform:uppercase;margin:30px 0 14px;display:flex;align-items:center;gap:14px}
+h3.sec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--ln),transparent)}
+/* Grille de cartes (s’adapte à la largeur) et style des cartes */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{position:relative;background:linear-gradient(160deg,#0f1c33,#091428);border:1px solid var(--ln);padding:18px;transition:.25s}
+.card::before{content:"";position:absolute;left:-1px;top:-1px;width:16px;height:16px;border-left:2px solid var(--gold);border-top:2px solid var(--gold)}
+.card:hover{border-color:var(--gold);transform:translateY(-3px)}
+.card h4{font-size:15px;margin-bottom:3px}
+.role{color:var(--blue);font-size:13px;font-weight:600;margin-bottom:8px}
+.card p{margin:0 0 10px;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chips span{font-size:12px;padding:2px 9px;border:1px solid var(--g3);color:var(--gold);background:#c8aa6e10}
+.card a{color:var(--g2);font:600 12px Cinzel,serif;letter-spacing:.12em;text-decoration:none;border-bottom:1px solid var(--g3)}
+.card a:hover{color:var(--blue);border-color:var(--blue)}
+/* Barres de maîtrise des compétences */
+.bar{height:6px;background:#1e2328;border:1px solid var(--ln);margin:4px 0 12px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--g3),var(--gold));box-shadow:0 0 8px var(--gold)}
+.lvl{display:flex;justify-content:space-between;font:600 11px Cinzel,serif;letter-spacing:.12em;color:var(--gold);text-transform:uppercase}
+ul.d{margin:0;padding:0;list-style:none;font-size:13.5px}
+ul.d li::before{content:"◆";color:var(--g3);font-size:8px;margin-right:8px;vertical-align:2px}
+/* ----- COLONNE DROITE : bloc vert « Groupe ouvert » + liste sociale ----- */
+.R{background:var(--bg);border-left:1px solid var(--ln)}
+.gp{padding:14px;background:linear-gradient(#27622d,#173f1f);color:#d4ecd0;font-size:12px}
+.gp h5{margin:0 0 8px;font:700 12px Cinzel,serif;letter-spacing:.14em}
+.gp b{display:block;font-size:14px;margin:6px 0 2px;color:#fff}
+.dots i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#7aa77a;margin-right:5px}
+.dots i:first-child{background:#fff}
+.so{padding:10px 14px 20px}
+.so>h6{margin:6px 0;font:700 12px Cinzel,serif;letter-spacing:.14em;color:var(--g2)}
+/* Groupes repliables (.gh) et lignes « amis » (.fr) = tes projets */
+.gh{display:flex;justify-content:space-between;font:700 12px Cinzel,serif;letter-spacing:.08em;color:var(--g2);cursor:pointer;padding:10px 0 4px;text-transform:uppercase;user-select:none}
+.gh::after{content:"▾"}
+.g.cl .gh::after{content:"▸"}
+.g.cl .fr{display:none}
+.fr{display:flex;gap:10px;align-items:center;padding:6px 0;text-decoration:none}
+.fr .av{width:34px;height:34px;font-size:11px;border-width:1px;border-color:var(--g3)}
+.fr b{display:block;color:var(--g2);font-weight:500;font-size:13.5px;line-height:1.2}
+.fr small{color:#7a7869;font-size:12px;display:block;line-height:1.2}
+.fr.on small{color:#0cc27a}
+.fr:hover b{color:var(--blue)}
+.fan{margin-top:16px;font-size:11px;color:#5b5a56}
+/* ----- MOBILE (moins de 900px) : les colonnes s’empilent, certains éléments sont masqués ----- */
+@media(max-width:900px){
+html,body{height:auto}body{display:block}.app{display:block}.L,.C,.R{overflow:visible}.L{border:0}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;gap:12px}header nav,.chip{display:none}.sp{display:none}
+.tabs{top:calc(62px + env(safe-area-inset-top,0px));padding:12px 16px 0}.home,.pn{padding:24px 16px}.stats{grid-template-columns:repeat(2,1fr);gap:22px 10px}.R{border:0}}

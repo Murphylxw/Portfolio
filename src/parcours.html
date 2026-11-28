@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projets - Mon Portfolio</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- CSS perso -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-950 text-white">
+
+  <!-- Navbar -->
+  <header class="bg-slate-900 shadow-lg sticky top-0 z-50">
+    <nav class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+      <h1 class="text-2xl font-bold bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
+        Portfolio
+      </h1>
+      <ul class="hidden md:flex gap-8">
+        <li><a href="../index.html" class="hover:text-blue-400 transition">Accueil</a></li>
+        <li><a href="parcours.html" class="hover:text-blue-400 transition">Parcours</a></li>
+        <li><a href="projets.html" class="hover:text-blue-400 transition">Projets</a></li>
+        <li><a href="competences.html" class="hover:text-blue-400 transition">Compétences</a></li>
+      </ul>
+      <button id="menu-btn" class="md:hidden text-2xl hover:text-blue-400 transition" aria-label="Ouvrir le menu">☰</button>
+    </nav>
+    <div id="mobile-menu" class="hidden md:hidden bg-slate-900 px-6 pb-4">
+      <a href="../index.html" class="block py-2 hover:text-blue-400 transition">Accueil</a>
+      <a href="parcours.html" class="block py-2 hover:text-blue-400 transition">Parcours</a>
+      <a href="projets.html" class="block py-2 hover:text-blue-400 transition">Projets</a>
+      <a href="competences.html" class="block py-2 hover:text-blue-400 transition">Compétences</a>
+    </div>
+  </header>
+
+  <!-- Section Présentation -->
+<section class="min-h-screen flex items-center justify-center bg-gray-900 text-white px-6">
+  <div class="flex flex-col md:flex-row items-center md:items-start gap-10">
+    
+    <!-- Avatar + Nom -->
+    <div class="text-center md:text-left">
+      <img src="projets/oserv/moi.png" 
+        class="w-32 aspect-square object-cover rounded-full border-4 border-purple-600 mx-auto md:mx-0">
+
+      
+      <h1 class="mt-4 text-3xl font-bold">Lorenzo Farruggio</h1>
+      <p class="text-lg text-gray-300">Développeur full-stack</p>
+      <p class="text-sm text-gray-400">Base de donnée • Développement • Analyse</p>
+    </div>
+
+    <!-- Carte de présentation -->
+    <div class="bg-gray-800/70 p-6 rounded-xl max-w-lg">
+      <h2 class="text-xl font-bold text-purple-400 mb-4">Hey, c'est Lorenzo !</h2>
+      <p class="text-gray-200 mb-6">
+        Baignant dans les ordinateurs et les jeux vidéo depuis tout petit, j’ai toujours été proche des nouvelles technologies.
+        Ayant longtemps hésité à me lancer dans le développement, le BTS SIO m’a permis de sauter le pas et d’ouvrir les yeux sur ce domaine qui me passionne. 
+        Voilà maintenant deux ans que je code et je compte bien continuer à apprendre et à me perfectionner dans ce domaine.
+      </p>
+      <div class="flex gap-4">
+        <a href="cv.pdf"
+           class="border border-purple-600 text-purple-400 hover:bg-purple-600 hover:text-white px-4 py-2 rounded-md">
+          Télécharger mon CV
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <!-- Section Formations -->
+  <section class="bg-slate-950 py-20">
+    <div class="max-w-6xl mx-auto px-4 space-y-16">
+
+      <div>
+        <h2 class="text-3xl font-bold mb-10 bg-gradient-to-r from-blue-500 to-purple-600 bg-clip-text text-transparent inline-block">Formations</h2>
+        <div class="grid md:grid-cols-3 gap-8">
+          <div class="relative overflow-hidden bg-slate-900 border border-slate-800 rounded-lg p-6 pt-7 hover:shadow-lg hover:border-blue-500/60 hover:shadow-blue-500/30 transition">
+            <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-blue-500 to-purple-600"></div>
+            <h4 class="text-xl font-semibold text-white mb-2">Brevet</h4>
+            <p class="text-slate-400 mb-4">Collège Ponsard</p>
+            <p class="text-slate-200 mb-4">Admis Mention très bien</p>
+          </div>
+          <div class="relative overflow-hidden bg-slate-900 border border-slate-800 rounded-lg p-6 pt-7 hover:shadow-lg hover:border-blue-500/60 hover:shadow-blue-500/30 transition">
+            <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-blue-500 to-purple-600"></div>
+            <h4 class="text-xl font-semibold text-white mb-2">BAC Général</h4>
+            <p class="text-slate-400 mb-4">Lycée Ella Fitzgérald</p>
+            <p class="text-slate-200 mb-4">Spé LLCE & HGGSP</p>
+          </div>
+          <div class="relative overflow-hidden bg-slate-900 border border-slate-800 rounded-lg p-6 pt-7 hover:shadow-lg hover:border-blue-500/60 hover:shadow-blue-500/30 transition">
+            <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-blue-500 to-purple-600"></div>
+            <h4 class="text-xl font-semibold text-white mb-2">BTS SIO</h4>
+            <p class="text-slate-400 mb-4">Lycée Ella Fitzgérald</p>
+            <p class="text-slate-200 mb-4">Option SLAM</p>
+            <p class="text-slate-400">Délégué les 2 ans.</p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="text-3xl font-bold mb-10 bg-gradient-to-r from-pink-500 to-blue-500 bg-clip-text text-transparent inline-block">Débouchée Finale</h2>
+        <div class="grid md:grid-cols-3 gap-8">
+          <div class="relative overflow-hidden bg-slate-900 border border-slate-800 rounded-lg p-6 pt-7 hover:shadow-lg hover:border-pink-500/60 hover:shadow-pink-500/30 transition">
+            <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-pink-500 to-blue-500"></div>
+            <h4 class="text-xl font-semibold text-white mb-2">Développeur Full-Stack</h4>
+            <p class="text-slate-400 mb-4">Web / Data / PO</p>
+            <p class="text-slate-400">Être capable de m'occuper de n'importe quel projet.</p>
+          </div>
+          <div class="relative overflow-hidden bg-slate-900 border border-slate-800 rounded-lg p-6 pt-7 hover:shadow-lg hover:border-pink-500/60 hover:shadow-pink-500/30 transition">
+            <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-pink-500 to-blue-500"></div>
+            <h4 class="text-xl font-semibold text-white mb-2">N'importe quoi dans l'esport.</h4>
+            <p class="text-slate-400 mb-4">Je suis prêt à chauffer les gourdes.</p>
+            <p class="text-slate-400">Vraiment je rigole pas.</p>
+          </div>
+          <div class="relative overflow-hidden bg-slate-900 border border-slate-800 rounded-lg p-6 pt-7 hover:shadow-lg hover:border-pink-500/60 hover:shadow-pink-500/30 transition">
+            <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-pink-500 to-blue-500"></div>
+            <h4 class="text-xl font-semibold text-white mb-2">Développeur Applications</h4>
+            <p class="text-slate-400 mb-4">Faire des applis ou des jeux...?</p>
+            <p class="text-slate-400">Si vous avez des contacts chez Riot Games ou quoi svp..?</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JS -->
+  <script src="script.js"></script>
+</body>
+</html>

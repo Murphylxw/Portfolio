@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>murphy – Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<!-- ==================== STRUCTURE (HTML) ==================== -->
+<!-- BARRE DU HAUT : logo, bouton Portfolio, liens externes, pastilles et profil.
+     Change ici tes liens Twitch / YouTube / GitHub et le texte des pastilles. -->
+<body>
+<header>
+<span class="lg">LF</span>
+<a class="pb" href="#accueil">Portfolio</a>
+<nav><a href="https://github.com/Murphylxw" target="_blank" rel="noopener">GITHUB</a></nav>
+<span class="sp"></span>
+<span class="chip"><i>◆</i>2 ans de code</span><span class="chip"><i>◆</i>3 ans d’esport</span>
+<div class="me"><div><b>murphy</b><small>● Disponible</small></div><span class="av"><b>LF</b><img src="moi.png" alt="" onerror="this.remove()"></span></div>
+</header>
+<!-- LES 3 COLONNES. Gauche : carte profil (niveau, photo moi.png, pseudo, phrase d’accroche, emblèmes) -->
+<div class="app">
+<aside class="L"><div class="sh">
+<span class="lv">2</span>
+<span class="av"><b>LF</b><img src="moi.png" alt="pp" onerror="this.remove()"></span>
+<h2>murphy</h2><p>Développeur full-stack</p>
+<div class="ems"><span>&lt;/&gt;</span><span>⚔</span><span>▶</span></div>
+</div></aside>
+<!-- COLONNE CENTRALE : onglets + 4 pages.
+     Chaque section « view » est une page ; son id correspond au lien #id de l’onglet. -->
+<main class="C" id="C">
+<div class="tabs"><a href="#accueil">Généralités</a><a href="#parcours">Parcours</a><a href="#projets">Projets</a><a href="#competences">Compétences</a></div>
+<!-- Page 1 : Généralités (intro ; les 5 stats sont générées par le JS dans #stats) -->
+<section class="view" id="accueil"><div class="home">
+<div><span class="tag">Développeur full-stack · Esport · Gaming</span>
+<h1>Lorenzo « murphy » Farruggio</h1>
+<p>Diplômé d’un BTS SIO option SLAM. Passionné par le développement, l’esport et le gaming, j’essaie de lier les trois pour vivre la vie dont je rêve.</p>
+<a class="btn" href="#projets">Voir mes projets</a></div>
+<div class="stats" id="stats"></div>
+</div></section>
+<!-- Page 2 : Parcours (texte + CV ; formations et objectifs remplis par le JS) -->
+<section class="view" id="parcours"><div class="pn">
+<h2 class="t">Mon parcours</h2>
+<p style="max-width:700px;margin:0 0 18px">Baignant dans les ordinateurs et les jeux vidéo depuis tout petit, j’ai toujours été proche des nouvelles technologies. Ayant longtemps hésité à me lancer dans le développement, le BTS SIO m’a permis de sauter le pas. Voilà maintenant deux ans que je code et je compte bien continuer à progresser.</p>
+<a class="btn" href="src/cv.pdf">Télécharger mon CV</a>
+<h3 class="sec">Formations</h3><div class="grid" id="formations"></div>
+<h3 class="sec">Objectifs de carrière</h3><div class="grid" id="objectifs"></div>
+</div></section>
+<!-- Page 3 : Projets (cartes remplies par le JS dans #projs) -->
+<section class="view" id="projets"><div class="pn"><h2 class="t">Projets &amp; expériences</h2><div id="projs"></div></div></section>
+<!-- Page 4 : Compétences (cartes remplies par le JS dans #skills) -->
+<section class="view" id="competences"><div class="pn">
+<h2 class="t">Maîtrise des compétences</h2>
+<p style="margin:0">Le niveau correspond aux années d’expérience (4 ans = maîtrise max).</p>
+<div id="skills"></div></div></section>
+</main>
+<!-- COLONNE DROITE : bloc vert « Groupe ouvert » + projets présentés comme des amis (JS dans #social) -->
+<aside class="R">
+<div class="gp"><h5>GROUPE OUVERT</h5><div class="dots"><i></i><i></i><i></i><i></i><i></i></div><b>Ouvert aux opportunités</b>Mode recrutement</div>
+<div class="so"><h6>SOCIAL</h6><div id="social"></div><p class="fan">Projet de fan, non affilié à Riot Games.<br>© 2026 Lorenzo Farruggio</p></div>
+</aside>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
