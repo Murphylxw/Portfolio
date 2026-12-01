@@ -19,13 +19,13 @@ var P=[[0,"Experconnect","Stage de 1re & 2e année","","VBA & Excel|React & Node
 // F = formations : [titre, établissement, détail]
 var F=[["Brevet","Collège Ponsard","Admis mention très bien"],["BAC Général","Lycée Ella Fitzgérald","Spé LLCE & HGGSP"],["BTS SIO","Lycée Ella Fitzgérald","Option SLAM · Délégué les 2 ans"]];
 // O = objectifs de carrière : [titre, sous-titre, texte]
-var O=[["Développeur Full-Stack","Web / Data / PO","Être capable de m’occuper de n’importe quel projet."],["N’importe quoi dans l’esport","Prêt à chauffer les gourdes","Vraiment, je ne rigole pas."],["Développeur Applications","Applis ou jeux","Si vous avez des contacts chez Riot Games, svp !"]];
+var O=[["Développeur Full-Stack","Web / Data / PO","Être capable de m’occuper de n’importe quel projet."],["N’importe quoi dans l’esport","Une réelle passion","J'aimerais trouver un poste en tant que staff dans une équipe esport."],["Développeur Applications","Applis ou jeux","Si vous avez des contacts chez Riot Games, svp !"]];
 // S = compétences par catégorie : [nom, sous-titre, années d’expérience, détails séparés par |]
 // La barre de maîtrise = années × 25 % (4 ans = 100 %)
 var S=[["Développement",[["Développement web","PHP • HTML/CSS • JavaScript",2,"Symfony|TailwindCSS|NodeJS|VueJS"],["Applications","Java • C# • Skript",2,"C# natif & WPF|Plugins Java Minecraft|Scripts Skript"],["Base de données & Excel","SQL • VBA",2,"MySQL|VBA : fichiers et tableaux automatiques"]]],
-["Créatif & multimédia",[["Montage vidéo","DaVinci • Derush • VFX",4,"DaVinci Resolve|CapCut|Mix audio|Contenu YouTube"],["Montage photo","Incrustation • Couleurs",2,"Retouche et correction|Gestion avancée des couleurs|Miniatures et assets"]]],
-["Gaming & esport",[["Game design","Création • Équilibrage • Testing",3,"Design et équilibrage|Testing complet|Assistance anti-triche|Expérience joueur"],["Managing & coaching","Organisation • Plannings • Stratégies",3,"CicadasGaming|EternyEsport|Multiples mini-projets"]]],
-["Système & infrastructure",[["Systèmes et réseaux","Linux • Windows • VM",2,"Administration Linux et Windows|Machines virtuelles|Réseaux et services|Sécurité et accès"],["VPS & déploiement","VPS • Web • Serveur",1,"Maintenance de VPS|Déploiement web|Domaines et SSL|HTTP Basic Auth"]]]];
+["Système & infrastructure",[["Systèmes et réseaux","Linux • Windows • VM",2,"Administration Linux et Windows|Machines virtuelles|Réseaux et services|Sécurité et accès"],["VPS & déploiement","VPS • Web • Serveur",1,"Maintenance de VPS|Déploiement web|Domaines et SSL|HTTP Basic Auth"]]],
+["Créatif & multimédia",[["Montage vidéo","DaVinci • Derush • VFX",4,"DaVinci Resolve|CapCut|Mix audio|Contenu YouTube & Tiktok"],["Montage photo","Incrustation • Couleurs",2,"Retouche et correction|Gestion avancée des couleurs|Miniatures et assets"]]],
+["Gaming & esport",[["Game design","Création • Équilibrage • Testing",3,"Design et équilibrage|Testing complet|Assistance anti-triche|Expérience joueur"],["Managing & coaching","Organisation • Plannings • Stratégies",3,"DearPurple|Oserv Esport|CicadasGaming|EternyEsport"]]]];
 /* Partie 2 : les FONCTIONS qui construisent la page à partir des données */
 // Raccourci pour document.getElementById
 function $(i){return document.getElementById(i)}
@@ -35,13 +35,13 @@ function li(t){return t.split('|').map(function(c){return '<li>'+c+'</li>'}).joi
 // Additionne les années de toutes les compétences : c’est le « score de maîtrise »
 var total=0;S.forEach(function(s){s[1].forEach(function(k){total+=k[2]})});
 // Génère les 5 colonnes de stats : [titre, sous-titre, nombre (facultatif), symbole dans le cercle]
-// C’est ici que tu modifies Rang, Honneur, Trophée, Bannière.
+// C’est ici que tu modifies Rang, Honneur, Trophée, Diplôme.
 $('stats').innerHTML=[
-["Rang esport","Semi-pro","","⚔","<div class='st-card rank'><img class='rank-image' src='valo.jfif' alt='Valorant'><div><b>8000</b><small>Valorant</small></div></div><div class='st-card rank'><span class='st-symbol'>◆</span><div><b>TOURNOI</b><small>Gagnant Discord</small></div></div>"],
+["Rang esport","Semi-pro","","⚔","<div class='st-card rank'><img class='rank-image' src='valo.jfif' alt='Valorant'><div><b>TOP 8000 Europe</b><small>Valorant</small></div></div><div class='st-card rank'><span class='st-symbol'>◆</span><div><b>Top 1</b><small>Tournois Discord</small></div></div>"],
 ["Honneur","Délégué 2 ans","","★","<div class='st-card honour'><span class='st-symbol'>★</span><div><b>DÉLÉGUÉ</b><small>2 ans de BTS</small></div></div>"],
 ["Score de maîtrise","Points de compétence",total,"&lt;/&gt;","<div class='mastery-layout'><div class='mastery-title'>MEILLEURE MAÎTRISE DES LANGAGES</div><div class='mastery-row'><div class='mastery-language mastery-api'><div class='language-image'><img src='php.png' alt='API'></div><b>API</b></div><div class='mastery-language mastery-web'><div class='language-image'><img src='web.png' alt='Web'></div><b>"+total+"</b><small>WEB</small></div><div class='mastery-language mastery-po'><div class='language-image'><img src='C.png' alt='PO'></div><b>PO</b></div></div></div>"],
 ["Trophée","Top 9 · Gamers Assembly","","♛","<div class='st-card trophy'><img src='src/projets/oserv/GA.png' alt='Gamers Assembly'><div><b>TOP 9</b><small>Gamers Assembly<br>avec Oserv Esport</small></div></div>"],
-["Bannière","BTS SIO · SLAM","","⚑","<div class='st-card diploma'><img src='src/logo.jpg' alt='BTS SIO'><div><b>JUIN 2026</b><small>BTS SIO · Option SLAM</small></div></div>"]
+["Diplôme","BTS SIO · SLAM","","⚑","<div class='st-card diploma'><img src='src/logo.jpg' alt='BTS SIO'><div><b>JUIN 2026</b><small>BTS SIO · Option SLAM</small></div></div>"]
 ].map(function(s){return '<div class="st" tabindex="0"><small>'+s[0]+'</small><em>'+s[1]+'</em>'+(s[2]?'<big>'+s[2]+'</big>':'')+'<div class="ring">'+s[3]+'</div><div class="st-detail">'+s[4]+'</div></div>'}).join('');
 // Remplit les cartes simples (formations et objectifs)
 function simple(id,a){$(id).innerHTML=a.map(function(x){return '<div class="card"><h4>'+x[0]+'</h4><div class="role">'+x[1]+'</div><p>'+x[2]+'</p></div>'}).join('')}
