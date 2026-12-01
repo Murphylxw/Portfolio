@@ -4,47 +4,88 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Experconnect</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../style.css">
+  <style>
+    body{height:auto;display:block;background:var(--bg);color:var(--tx)}
+    header.project-header{position:sticky;top:0;z-index:20;height:62px}
+    .project-header .me .av{width:44px;height:44px}
+    main.project-page{display:block}
+    .project-page section{scroll-margin-top:62px}
+    .project-page .hero{min-height:520px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 24px;background:linear-gradient(transparent 25%,var(--bg) 95%),radial-gradient(ellipse at 50% 20%,#43237a 0,#10244a 38%,var(--bg) 75%)}
+    .hero h1{font-size:clamp(38px,7vw,72px);line-height:1.1;margin:0 0 18px;color:var(--g2)}
+    .hero p{max-width:760px;margin:0 auto;color:var(--g2);font-size:18px}
+    .hero-actions{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:28px}
+    .hero-actions a,.cta a{display:inline-block;text-decoration:none;font:700 12px Cinzel,serif;letter-spacing:.12em;text-transform:uppercase}
+    .hero-actions a:first-child,.cta a{padding:13px 24px;border:1px solid var(--blue);background:linear-gradient(#0a3b3f,#06262a);color:var(--g2)}
+    .hero-actions a:last-child{padding:13px 24px;border:1px solid var(--gold);color:var(--gold)}
+    .project-page .details,.project-page .about,.project-page .gallery,.project-page .skills{padding:70px 24px}
+    .project-page .details,.project-page .skills{background:#010a13}
+    .project-page .about{background:#07111f}
+    .project-page .gallery{background:linear-gradient(#050e1a,#010a13)}
+    .project-page .details>div,.project-page .about>div,.project-page .gallery>div,.project-page .skills>div{max-width:1100px;margin:auto}
+    .project-page h2{font-size:32px;text-align:center;margin:0 0 38px;color:var(--g2)}
+    .project-page h3{color:var(--gold)}
+    .project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:44px}
+    .project-grid img{width:100%;max-height:420px;object-fit:contain;border:1px solid var(--ln);background:#091428;padding:12px}
+    .project-page p{line-height:1.75}
+    .project-page ul{list-style:none;padding:0;margin:0}
+    .project-page li{margin:10px 0}
+    .project-page li span:first-child{color:var(--blue);margin-right:8px}
+    .divider-image{width:100%;height:70vh;background-position:center;background-size:cover;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
+    .carousel{display:flex;align-items:center;justify-content:center;gap:18px}
+    .carousel-frame{position:relative;width:min(760px,78vw)}
+    .carousel-frame img{width:100%;height:430px;object-fit:contain;background:#091428;border:1px solid var(--ln);padding:10px}
+    .carousel button{width:44px;height:44px;border:1px solid var(--ln);background:#091428;color:var(--gold);cursor:pointer}
+    #image-counter{position:absolute;right:18px;bottom:18px;margin:0;padding:5px 9px;background:#010a13cc;border:1px solid var(--ln);font-size:12px}
+    .skill-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .skill-card{padding:24px;background:linear-gradient(160deg,#0f1c33,#091428);border:1px solid var(--ln);border-left:2px solid var(--gold)}
+    .skill-card h3{margin:0 0 10px;font-size:16px}
+    .skill-card p{margin:0;color:var(--g2)}
+    .cta{padding:70px 24px;text-align:center;background:linear-gradient(110deg,#061d2e,#12312f);border-top:1px solid var(--ln)}
+    .cta h2{margin-bottom:12px}
+    .cta p{margin:0 0 24px}
+    @media(max-width:900px){
+      header.project-header nav,.project-header .chip{display:none}
+      .project-header{gap:12px!important;padding:0 12px!important}
+      .project-header .pb{padding:9px 14px}
+      .project-grid{grid-template-columns:1fr}
+      .skill-grid{grid-template-columns:1fr}
+      .hero{min-height:460px!important}
+      .divider-image{height:45vh}
+      .carousel-frame img{height:300px}
+    }
+  </style>
 </head>
-<body class="bg-gray-900 text-white">
+<body>
 
-      <header class="fixed w-full bg-white shadow z-50">
-    <nav class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
-      <h1 class="text-2xl font-bold text-indigo-600">Portfolio</h1>
-      <ul class="hidden md:flex space-x-6">
-        <li><a href="../../../index.html" class="text-gray-900 hover:text-indigo-600">Accueil</a></li>
-        <li><a href="../../parcours.html" class="text-gray-900 hover:text-indigo-600">Parcours</a></li>
-        <li><a href="../../projets.html" class="text-gray-900 hover:text-indigo-600">Projets</a></li>
-        <li><a href="../../competences.html" class="text-gray-900 hover:text-indigo-600">Compétences</a></li>
-      </ul>
-      <button id="menu-btn" class="md:hidden text-2xl">☰</button>
-    </nav>
-    <div id="mobile-menu" class="hidden md:hidden bg-white shadow px-4 py-2">
-      <a href="../../../index.html" class="block py-2">Accueil</a>
-      <a href="../../parcours.html" class="block py-2">Parcours</a>
-      <a href="../../projets.html" class="block py-2">Projets</a>
-      <a href="../../competences.html" class="block py-2">Compétences</a>
-    </div>
+  <header class="project-header">
+    <span class="lg">LF</span>
+    <a class="pb" href="../../../index.html#accueil">Portfolio</a>
+    <nav><a href="https://github.com/Murphylxw" target="_blank" rel="noopener">GITHUB</a></nav>
+    <span class="sp"></span>
+    <span class="chip"><i>◆</i>2 ans de code</span><span class="chip"><i>◆</i>3 ans d’esport</span>
+    <div class="me"><div><b>murphy</b><small>● Disponible</small></div><span class="av"><b>LF</b><img src="../../../moi.png" alt="" onerror="this.remove()"></span></div>
   </header>
 
+  <main class="project-page">
   <!-- Hero Section -->
-  <section class="min-h-screen flex flex-col items-center justify-center text-center px-6 bg-gradient-to-r from-purple-900 via-gray-900 to-black">
+  <section class="hero">
     <h1 class="text-5xl md:text-7xl font-bold mb-6 text-white">Experconnect</h1>
     <p class="text-lg md:text-xl text-white max-w-3xl leading-relaxed">
       Plateforme de conseil et de mise en relation stratégique pour valoriser l'expertise des cadres seniors auprès des grands comptes (Alstom, EDF, Thalès).
     </p>
-    <div class="mt-8 flex gap-4 flex-wrap justify-center">
-      <a href="#details" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-semibold transition">Découvrir le projet</a>
-      <a href="https://experconnect.com/" class="border-2 border-blue-600 text-blue-600 hover:bg-blue-50 px-6 py-3 rounded-lg font-semibold transition">En savoir plus</a>
+    <div class="hero-actions">
+      <a href="#details">Découvrir le projet</a>
+      <a href="https://experconnect.com/" target="_blank" rel="noopener">En savoir plus</a>
     </div>
   </section>
 
     <!-- About Experconnect -->
-  <section id="details" class="py-20 px-6 md:px-20 bg-white">
-    <div class="max-w-6xl mx-auto">
-      <h2 class="text-4xl font-bold text-blue-900 mb-12 text-center">C'est quoi Experconnect</h2>
-      <div class="grid md:grid-cols-2 gap-12 items-center">
+  <section id="details" class="details">
+    <div>
+      <h2>C'est quoi Experconnect</h2>
+      <div class="project-grid">
         <img src="map-ec.png" alt="Map Experconnect" class="rounded-lg shadow-lg">
         
         <div>
@@ -72,13 +113,13 @@
   </section>
 
   <!-- Divider Image -->
-  <div class="w-full h-screen bg-cover bg-center" style="background-image: url('paul.png');"></div>
+  <div class="divider-image" style="background-image: url('paul.png');"></div>
 
   <!-- ABOUT Projet -->
-  <section id="details" class="py-20 px-6 md:px-20 bg-white">
-    <div class="max-w-6xl mx-auto">
-      <h2 class="text-4xl font-bold text-blue-900 mb-12 text-center">À propos du projet</h2>
-      <div class="grid md:grid-cols-2 gap-12 items-center">
+  <section id="details-project" class="about">
+    <div>
+      <h2>À propos du projet</h2>
+      <div class="project-grid">
         <img src="experconnect.png" alt="Logo Experconnect" class="rounded-lg shadow-lg">
         
         <div>
@@ -114,16 +155,16 @@
   </section>
 
   <!-- Gallery Section -->
-  <section class="py-20 bg-gray-50 px-6 md:px-20">
-    <div class="max-w-6xl mx-auto">
-      <h2 class="text-4xl font-bold text-blue-900 mb-12 text-center">Aperçu du projet</h2>
-      <div class="flex items-center justify-center gap-6">
+  <section class="gallery">
+    <div>
+      <h2>Aperçu du projet</h2>
+      <div class="carousel">
         <button id="prev-btn" class="p-3 hover:bg-blue-100 rounded-lg transition">
           <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
           </svg>
         </button>
-        <div class="relative w-full max-w-2xl">
+        <div class="carousel-frame">
           <img id="carousel-img" src="login.png" class="rounded-lg shadow-lg w-full h-96 object-contain" alt="Aperçu Experconnect">
           <p id="image-counter" class="absolute bottom-4 right-4 bg-black bg-opacity-50 text-white px-3 py-1 rounded text-sm">1 / 5</p>
         </div>
@@ -137,19 +178,19 @@
   </section>
 
   <!-- Skills Section -->
-  <section class="py-20 bg-white px-6 md:px-20">
-    <div class="max-w-6xl mx-auto">
-      <h2 class="text-4xl font-bold text-blue-900 mb-12 text-center">Compétences développées</h2>
-      <div class="grid md:grid-cols-3 gap-8">
-        <div class="bg-blue-50 p-8 rounded-lg border-l-4 border-blue-600">
+  <section class="skills">
+    <div>
+      <h2>Compétences développées</h2>
+      <div class="skill-grid">
+        <div class="skill-card">
           <h3 class="text-lg font-semibold text-blue-900 mb-3">Développement Web</h3>
           <p class="text-gray-700">NodeJS - ExpressJS</p>
         </div>
-        <div class="bg-blue-50 p-8 rounded-lg border-l-4 border-blue-600">
+        <div class="skill-card">
           <h3 class="text-lg font-semibold text-blue-900 mb-3">Data</h3>
           <p class="text-gray-700">VBA & Excel</p>
         </div>
-        <div class="bg-blue-50 p-8 rounded-lg border-l-4 border-blue-600">
+        <div class="skill-card">
           <h3 class="text-lg font-semibold text-blue-900 mb-3">Déploiement & VPS</h3>
           <p class="text-gray-700">HTTP BASIC AUTH - NGINX - PM2 - CERTBOT</p>
         </div>
@@ -158,13 +199,14 @@
   </section>
 
   <!-- CTA Section -->
-  <section class="py-20 text-center px-6 bg-gradient-to-r from-blue-900 to-blue-700 text-white">
-    <h2 class="text-4xl font-bold mb-4">Vous souhaitez en discuter ?</h2>
-    <p class="text-blue-100 mb-8 text-lg">N'hésitez pas à me contacter pour échanger sur ce projet et mes expériences.</p>
-    <a href="mailto:lorenzofarruggio06@mail.com" class="bg-white text-blue-900 hover:bg-blue-50 px-8 py-4 rounded-lg font-bold transition inline-block">
+  <section class="cta">
+    <h2>Vous souhaitez en discuter ?</h2>
+    <p>N'hésitez pas à me contacter pour échanger sur ce projet et mes expériences.</p>
+    <a href="mailto:lorenzofarruggio06@mail.com">
       Me contacter
     </a>
   </section>
+  </main>
 
   <script src="script.js"></script>
 </body>

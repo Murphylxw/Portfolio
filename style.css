@@ -62,6 +62,44 @@ header nav a:hover{opacity:1;color:#fff}
 .btn:hover{box-shadow:0 0 22px #0ac8b977;color:#fff}
 /* Les 5 colonnes (Rang, Honneur, Maîtrise, Trophée, Bannière) et leurs cercles .ring */
 .stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;text-align:center}
+.st{position:relative;transition:transform .25s ease,filter .25s ease;outline:none}
+.st:hover,.st:focus-visible,.st:focus{transform:translateY(-9px) scale(1.06);z-index:3;filter:drop-shadow(0 10px 14px #000)}
+.st-detail{position:absolute;left:50%;bottom:calc(100% + 10px);width:max-content;max-width:190px;padding:8px 10px;border:1px solid var(--ln);background:#091428;color:var(--g2);font-size:11px;line-height:1.35;text-align:left;opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,8px);transition:.22s ease;z-index:4}
+.st-detail::after{content:"";position:absolute;left:50%;bottom:-5px;width:8px;height:8px;background:#091428;border-right:1px solid var(--ln);border-bottom:1px solid var(--ln);transform:translateX(-50%) rotate(45deg)}
+.st:hover .st-detail,.st:focus-visible .st-detail,.st:focus .st-detail{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.st-detail strong{color:var(--gold)}
+.st-score{display:inline-block;margin:3px 3px 0;padding:3px 7px;border:1px solid var(--g3);border-radius:10px;background:#c8aa6e10;color:var(--gold);font:700 10px Cinzel,serif;letter-spacing:.08em}
+.st-detail{display:flex;align-items:flex-end;justify-content:center;gap:8px;max-width:none;width:auto;padding:12px 14px}
+.st-detail:has(.rank){width:190px;display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:8px}
+.st-detail .rank{width:170px;height:88px;flex:none}
+.st-detail:has(.mastery-layout){width:390px;padding:12px 16px 14px}
+.mastery-layout{text-align:center;width:100%}
+.mastery-title{margin-bottom:10px;color:var(--g2);font:700 11px Cinzel,serif;letter-spacing:.12em}
+.mastery-row{display:flex;align-items:flex-end;justify-content:center;gap:16px}
+.mastery-language{width:100px;display:flex;flex-direction:column;align-items:center;color:var(--g2);font:700 14px Cinzel,serif}
+.mastery-language b{margin-top:6px}
+.mastery-language small{color:var(--gold);font-size:10px}
+.language-image{width:70px;height:70px;border:3px solid var(--gold);border-radius:50%;background:linear-gradient(145deg,#243d73,#091428);box-shadow:0 0 16px #c8aa6e55}
+.mastery-api,.mastery-po{transform:translateY(-8px)}
+.mastery-api .language-image,.mastery-po .language-image{width:58px;height:58px}
+.mastery-web{width:120px}
+.mastery-web .language-image{width:84px;height:84px;border-width:4px}
+.mastery-web b{font-size:26px;color:var(--g2);margin:4px 0 1px}
+.language-image img{width:100%;height:100%;object-fit:contain;border-radius:50%;background:#091428;padding:7px}
+.st-card{width:145px;min-height:100px;padding:8px 10px;background:linear-gradient(160deg,#16284a,#091428);border:1px solid var(--ln);display:flex;align-items:center;gap:9px;text-align:left}
+.st-card img{width:54px;height:54px;border:2px solid var(--gold);border-radius:50%;object-fit:cover;background:#091428}
+.st-card .rank-image{width:58px;height:58px;border-radius:12px;object-fit:cover;padding:3px}
+.st-card b{display:block;color:var(--g2);font:700 11px Cinzel,serif}
+.st-card small{display:block;color:var(--tx);font-size:10px;margin-top:3px}
+.st-symbol{width:48px;height:48px;display:grid;place-items:center;border:2px solid var(--gold);border-radius:50%;background:radial-gradient(#34498a,#091428);color:var(--gold);font-size:20px;flex:none}
+.mastery-score{min-width:125px;text-align:center}
+.mastery-emblem{width:74px;height:74px;margin:auto;position:relative;border:3px solid var(--gold);border-radius:50%;padding:5px;background:radial-gradient(#d24bc3,#17316f 55%,#091428)}
+.mastery-emblem::after{content:"";position:absolute;inset:-8px;border:2px solid #5a78bd;border-radius:50%;clip-path:polygon(0 0,100% 0,100% 65%,78% 100%,22% 100%,0 65%)}
+.mastery-emblem img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.mastery-score>b{display:block;font:700 26px Cinzel,serif;color:var(--g2);margin:5px 0 2px}
+.mastery-score>small{display:block;color:var(--gold);font:700 8px Cinzel,serif;letter-spacing:.1em}
+.mastery-cards{display:flex;flex-direction:column;gap:6px}
+.mastery-cards .st-card{width:130px;min-height:58px}
 .st small{display:block;font:700 11px Cinzel,serif;letter-spacing:.12em;color:var(--g2);text-transform:uppercase}
 .st em{display:block;font:600 10px Cinzel,serif;color:var(--tx);font-style:normal;letter-spacing:.08em;text-transform:uppercase;min-height:15px}
 .st big{display:block;font:700 24px Cinzel,serif;color:var(--g2)}

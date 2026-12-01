@@ -7,8 +7,9 @@ var G=["Expérience pro","Projets de cours","Esport & gaming"];
 // P = projets : [groupe, nom, rôle ou statut, description, tags séparés par |, lien, (1 = affiché « en ligne »)]
 var P=[[0,"Experconnect","Stage de 1re & 2e année","","VBA & Excel|React & NodeJS|Déploiement & config NGINX",B+"experconnect/experconnect.html"],
 [1,"Gourmetise","Concours fictif de boulangeries","Création d’un concours impliquant des boulangeries notées par des juges.","Co-working|Web|Mobile|BDD","https://github.com/Murphylxw/Gourmetise"],
-[1,"Scrabble","Mini-jeu WPF","Reproduire une partie de scrabble entre 2 joueurs.","Figma|BDD|C#"],
-[1,"Multibureau","Entreprise virtuelle","Base de données, site web, app WPF, Figma, Notion…","PHP|HTML/CSS|SQL|C#|BDD"],
+[1,"Scrabble","Mini-jeu WPF","Reproduire une partie de scrabble entre 2 joueurs.","Figma|BDD|C#","https://github.com/Murphylxw/PROJET_SLAM_SCRABBLE"],
+[1,"Multibureau","Entreprise virtuelle","Base de données, site web, app WPF, Figma, Notion…","PHP|HTML/CSS|SQL|C#|BDD","https://github.com/orgs/MULTIBURO-Project/repositories"],
+[2,"DearPurple Esport","Président d'une association esport sous loi 1901","","Esport|Compétition|Communauté",B+"dearpurple/dearpurple.html"],
 [2,"Oserv Esport","Chargé de projet · Head of Valorant","Management d’une équipe et encadrement du pôle Valorant.","Entraînements|Plannings|Communication & recrutement",B+"oserv/oserv.html"],
 [2,"Cicadas Gaming","Manager & assistant coach","Équipe Valorant, durant quelques mois.","Entraînements|Plannings|Stratégies",B+"cicadas/cicadas.html"],
 [2,"Eterny Esport","Coach, manager & joueur semi-pro","Équipe Valorant d’une structure esport loi 1901.","Entraînements|Plannings|Stratégies",B+"eterny/eterny.html"],
@@ -35,12 +36,18 @@ function li(t){return t.split('|').map(function(c){return '<li>'+c+'</li>'}).joi
 var total=0;S.forEach(function(s){s[1].forEach(function(k){total+=k[2]})});
 // Génère les 5 colonnes de stats : [titre, sous-titre, nombre (facultatif), symbole dans le cercle]
 // C’est ici que tu modifies Rang, Honneur, Trophée, Bannière.
-$('stats').innerHTML=[["Rang esport","Semi-pro","","⚔"],["Honneur","Délégué 2 ans","","★"],["Score de maîtrise","Points de compétence",total,"&lt;/&gt;"],["Trophée","Top 9 · Gamers Assembly","","♛"],["Bannière","BTS SIO · SLAM","","⚑"]].map(function(s){return '<div class="st"><small>'+s[0]+'</small><em>'+s[1]+'</em>'+(s[2]?'<big>'+s[2]+'</big>':'')+'<div class="ring">'+s[3]+'</div></div>'}).join('');
+$('stats').innerHTML=[
+["Rang esport","Semi-pro","","⚔","<div class='st-card rank'><img class='rank-image' src='valo.jfif' alt='Valorant'><div><b>8000</b><small>Valorant</small></div></div><div class='st-card rank'><span class='st-symbol'>◆</span><div><b>TOURNOI</b><small>Gagnant Discord</small></div></div>"],
+["Honneur","Délégué 2 ans","","★","<div class='st-card honour'><span class='st-symbol'>★</span><div><b>DÉLÉGUÉ</b><small>2 ans de BTS</small></div></div>"],
+["Score de maîtrise","Points de compétence",total,"&lt;/&gt;","<div class='mastery-layout'><div class='mastery-title'>MEILLEURE MAÎTRISE DES LANGAGES</div><div class='mastery-row'><div class='mastery-language mastery-api'><div class='language-image'><img src='php.png' alt='API'></div><b>API</b></div><div class='mastery-language mastery-web'><div class='language-image'><img src='web.png' alt='Web'></div><b>"+total+"</b><small>WEB</small></div><div class='mastery-language mastery-po'><div class='language-image'><img src='C.png' alt='PO'></div><b>PO</b></div></div></div>"],
+["Trophée","Top 9 · Gamers Assembly","","♛","<div class='st-card trophy'><img src='src/projets/oserv/GA.png' alt='Gamers Assembly'><div><b>TOP 9</b><small>Gamers Assembly<br>avec Oserv Esport</small></div></div>"],
+["Bannière","BTS SIO · SLAM","","⚑","<div class='st-card diploma'><img src='src/logo.jpg' alt='BTS SIO'><div><b>JUIN 2026</b><small>BTS SIO · Option SLAM</small></div></div>"]
+].map(function(s){return '<div class="st" tabindex="0"><small>'+s[0]+'</small><em>'+s[1]+'</em>'+(s[2]?'<big>'+s[2]+'</big>':'')+'<div class="ring">'+s[3]+'</div><div class="st-detail">'+s[4]+'</div></div>'}).join('');
 // Remplit les cartes simples (formations et objectifs)
 function simple(id,a){$(id).innerHTML=a.map(function(x){return '<div class="card"><h4>'+x[0]+'</h4><div class="role">'+x[1]+'</div><p>'+x[2]+'</p></div>'}).join('')}
 simple('formations',F);simple('objectifs',O);
 // Page Projets : une section par groupe, une carte par projet
-$('projs').innerHTML=G.map(function(g,i){return '<h3 class="sec">'+g+'</h3><div class="grid">'+P.filter(function(p){return p[0]===i}).map(function(p){return '<div class="card"><h4>'+p[1]+'</h4><div class="role">'+p[2]+'</div>'+(p[3]?'<p>'+p[3]+'</p>':'')+'<div class="chips">'+p[4].split('|').map(function(c){return '<span>'+c+'</span>'}).join('')+'</div>'+(p[5]?'<a href="'+p[5]+'"'+T(p[5])+'>Voir le détail →</a>':'')+'</div>'}).join('')+'</div>'}).join('');
+$('projs').innerHTML=G.map(function(g,i){return '<h3 class="sec">'+g+'</h3><div class="grid">'+P.filter(function(p){return p[0]===i}).map(function(p){var text=/github\.com\//.test(p[5]||'')?'Voir le GitHub →':'Voir le détail →';return '<div class="card"><h4>'+p[1]+'</h4><div class="role">'+p[2]+'</div>'+(p[3]?'<p>'+p[3]+'</p>':'')+'<div class="chips">'+p[4].split('|').map(function(c){return '<span>'+c+'</span>'}).join('')+'</div>'+(p[5]?'<a href="'+p[5]+'"'+T(p[5])+'>'+text+'</a>':'')+'</div>'}).join('')+'</div>'}).join('');
 // Panneau social : mêmes données P, présentées comme une liste d’amis (clic = ouvre le projet)
 $('social').innerHTML=G.map(function(g,i){var a=P.filter(function(p){return p[0]===i});return '<div class="g"><div class="gh" onclick="this.parentNode.classList.toggle(\'cl\')">'+g+' ('+a.length+')</div>'+a.map(function(p){return '<a class="fr'+(p[6]?' on':'')+'"'+(p[5]?' href="'+p[5]+'"'+T(p[5]):'')+'><span class="av">'+p[1].slice(0,2).toUpperCase()+'</span><span><b>'+p[1]+'</b><small>'+p[2]+'</small></span></a>'}).join('')+'</div>'}).join('');
 // Page Compétences : cartes avec barre de maîtrise

@@ -30,13 +30,13 @@
 <!-- COLONNE CENTRALE : onglets + 4 pages.
      Chaque section « view » est une page ; son id correspond au lien #id de l’onglet. -->
 <main class="C" id="C">
-<div class="tabs"><a href="#accueil">Généralités</a><a href="#parcours">Parcours</a><a href="#projets">Projets</a><a href="#competences">Compétences</a></div>
+<div class="tabs"><a href="#accueil">Généralités</a><a href="#parcours">Parcours</a><a href="#projets">Projets</a><a href="#competences">Compétences</a><a href="#contacts">Contacts</a></div>
 <!-- Page 1 : Généralités (intro ; les 5 stats sont générées par le JS dans #stats) -->
 <section class="view" id="accueil"><div class="home">
 <div><span class="tag">Développeur full-stack · Esport · Gaming</span>
 <h1>Lorenzo « murphy » Farruggio</h1>
 <p>Diplômé d’un BTS SIO option SLAM. Passionné par le développement, l’esport et le gaming, j’essaie de lier les trois pour vivre la vie dont je rêve.</p>
-<a class="btn" href="#projets">Voir mes projets</a></div>
+ </div>
 <div class="stats" id="stats"></div>
 </div></section>
 <!-- Page 2 : Parcours (texte + CV ; formations et objectifs remplis par le JS) -->
@@ -54,6 +54,14 @@
 <h2 class="t">Maîtrise des compétences</h2>
 <p style="margin:0">Le niveau correspond aux années d’expérience (4 ans = maîtrise max).</p>
 <div id="skills"></div></div></section>
+<!-- Page 5 : Contacts -->
+<section class="view" id="contacts"><div class="pn">
+<h2 class="t">Contacts</h2>
+<div class="grid">
+<div class="card"><h4>Twitter / X</h4><div class="role">Profil Esport</div><a href="https://x.com/dplmurphy" target="_blank" rel="noopener">Voir mon Twitter →</a></div>
+<div class="card"><h4>LinkedIn</h4><div class="role">Profil Professionnel</div><a href="https://www.linkedin.com/in/lorenzo-farruggio-318051331/" target="_blank" rel="noopener">Voir mon LinkedIn →</a></div>
+<div class="card"><h4>E-mail</h4><div class="role">Contact direct</div><a href="mailto:lorenzo.farruggio06@gmail.com">Contacter par mail</a></div>
+</div></div></section>
 </main>
 <!-- COLONNE DROITE : bloc vert « Groupe ouvert » + projets présentés comme des amis (JS dans #social) -->
 <aside class="R">

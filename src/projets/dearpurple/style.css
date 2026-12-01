@@ -1,0 +1,23 @@
+body{height:auto;display:block;background:var(--bg);color:var(--tx)}
+header.project-header{position:sticky;top:0;z-index:20;height:62px}
+main.project-page{display:block}
+.hero{min-height:520px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 24px;background:linear-gradient(transparent 25%,var(--bg) 95%),radial-gradient(ellipse at 50% 20%,#43237a 0,#10244a 38%,var(--bg) 75%)}
+.hero h1{font-size:clamp(38px,7vw,72px);line-height:1.1;margin:0 0 18px;color:var(--g2)}
+.hero p{max-width:760px;margin:0 auto;color:var(--g2);font-size:18px}
+.hero-actions{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:28px}
+.hero-actions a{display:inline-block;text-decoration:none;font:700 12px Cinzel,serif;letter-spacing:.12em;text-transform:uppercase;padding:13px 24px;border:1px solid var(--blue);background:linear-gradient(#0a3b3f,#06262a);color:var(--g2)}
+.hero-actions a[href*="discord"],.hero-actions a[href*="x.com"]{border-color:var(--gold);background:linear-gradient(#2b2517,#17140c)}
+.project-details{padding:70px 24px;background:#07111f}
+.project-details>div{max-width:1100px;margin:auto}
+.project-details h2{font-size:32px;text-align:center;margin:0 0 38px;color:var(--g2)}
+.project-grid{display:grid;grid-template-columns:1fr;align-items:center;gap:44px}
+.project-card{padding:28px;background:linear-gradient(160deg,#0f1c33,#091428);border:1px solid var(--ln);text-align:center}
+.project-card p{line-height:1.75;margin:0 0 16px}
+.project-card .chips{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
+.project-card .chips span{font-size:12px;padding:4px 10px;border:1px solid var(--g3);color:var(--gold);background:#c8aa6e10}
+@media(max-width:900px){
+  header.project-header nav,.project-header .chip{display:none}
+  .project-header{gap:12px!important;padding:0 12px!important}
+  .project-header .pb{padding:9px 14px}
+  .hero{min-height:460px!important}
+}

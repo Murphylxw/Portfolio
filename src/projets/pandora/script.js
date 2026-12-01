@@ -2,9 +2,11 @@
 const menuBtn = document.getElementById("menu-btn");
 const menu = document.getElementById("mobile-menu");
 
-menuBtn.addEventListener("click", () => {
-  menu.classList.toggle("hidden");
-});
+if (menuBtn && menu) {
+  menuBtn.addEventListener("click", () => {
+    menu.classList.toggle("hidden");
+  });
+}
 
 // Carrousel des images
 document.addEventListener("DOMContentLoaded", () => {
